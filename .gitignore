@@ -1,0 +1,19 @@
+# variables de entorno
+.env
+*.env
+!.env.example
+
+#logs
+*.log
+logs/
+
+# archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+#configuracion local del editor
+.vscode/
+.idea/
+
+*.zip
+*.bak
