@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgendaTurnos | Información y solicitud de horas médicas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1>AgendaTurnos</h1>
+      <p>Portal de información y solicitud de horas médicas</p>
+      <span class="aviso-demo">Entorno de desarrollo · datos ficticios</span>
+    </div>
+  </header>
+
+  <main class="contenedor grilla">
+    <div>
+      <!-- Especialidades y horarios simulados -->
+      <section class="tarjeta" id="especialidades">
+        <h2>Especialidades y horarios disponibles</h2>
+        <table class="tabla">
+          <thead>
+            <tr><th>Especialidad</th><th>Días</th><th>Horas disponibles</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Medicina general</td><td>Lunes a viernes</td><td>09:00 · 10:30 · 15:00</td></tr>
+            <tr><td>Pediatría</td><td>Lunes y miércoles</td><td>09:30 · 11:00</td></tr>
+            <tr><td>Cardiología</td><td>Martes</td><td>10:00 · 12:00</td></tr>
+            <tr><td>Dermatología</td><td>Jueves</td><td>15:30 · 16:30</td></tr>
+            <tr><td>Traumatología</td><td>Viernes</td><td>09:00 · 11:30</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Formulario no funcional, no envia datos a ningun servidor -->
+      <section class="tarjeta">
+        <h2>Solicitar hora</h2>
+        <form id="form-solicitud" autocomplete="off">
+          <label for="nombre">Nombre del paciente</label>
+          <input type="text" id="nombre" placeholder="Ej: Paciente Demo" required>
+
+          <label for="especialidad">Especialidad</label>
+          <select id="especialidad" required>
+            <option value="">Selecciona una especialidad</option>
+            <option>Medicina general</option>
+            <option>Pediatría</option>
+            <option>Cardiología</option>
+            <option>Dermatología</option>
+            <option>Traumatología</option>
+          </select>
+
+          <label for="fecha">Fecha</label>
+          <input type="date" id="fecha" required>
+
+          <button type="submit">Solicitar hora</button>
+          <p id="mensaje" class="mensaje" role="status" hidden></p>
+        </form>
+      </section>
+    </div>
+
+    <aside>
+      <!-- Estado general, se consulta verificacion.html al cargar la pagina -->
+      <section class="tarjeta">
+        <h2>Estado del servicio</h2>
+        <p class="estado" id="estado"><span class="punto"></span> <span id="estado-texto">Consultando...</span></p>
+        <ul class="lista-datos">
+          <li><strong>Versión:</strong> __APP_VERSION__</li>
+          <li><strong>Servidor:</strong> Nginx en contenedor Docker</li>
+          <li><strong>Verificación:</strong> <a href="verificacion.html">verificacion.html</a></li>
+        </ul>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Datos de atención</h2>
+        <ul class="lista-datos">
+          <li><strong>Horario:</strong> lunes a viernes, 08:30 a 18:00</li>
+          <li><strong>Teléfono:</strong> +56 2 0000 0000</li>
+          <li><strong>Anulaciones:</strong> hasta 24 horas antes</li>
+        </ul>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+    // El estado sale de una consulta real a la ruta de verificacion
+    fetch('verificacion.html', { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        document.getElementById('estado-texto').textContent = 'Operativo';
+      })
+      .catch(function () {
+        document.getElementById('estado').classList.add('caido');
+        document.getElementById('estado-texto').textContent = 'Sin respuesta';
+      });
+
+    // La solicitud es solo una simulacion
+    document.getElementById('form-solicitud').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const mensaje = document.getElementById('mensaje');
+      mensaje.textContent = 'Solicitud simulada para ' + document.getElementById('especialidad').value + '. No se enviaron datos.';
+      mensaje.hidden = false;
+      this.reset();
+    });
+  </script>
+</body>
+</html>
