@@ -1,0 +1,29 @@
+name: agendaturnos
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-local}
+    image: agendaturnos-web:${APP_VERSION:-local}
+    container_name: agendaturnos-web
+    ports:
+      - "8080:80"
+    # 127.0.0.1 y no localhost que puede resolver a IPv6
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/verificacion.html"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    # limites para tener contexto al leer docker stats
+    mem_limit: 128m
+    cpus: 0.50
+    # rotacion para que los logs no crezcan sin control
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped
